@@ -17,7 +17,7 @@ import {
 
 const BASE_URL = "http://127.0.0.1:5174";
 const TASK_DIR = taskDir(
-  ".trellis/tasks/07-09-content-workflow-best-practice-improvements",
+  "verify-slide-lifecycle-baseline",
 );
 const EXPECT_RESET_OWNED = process.argv.includes("--expect-reset-owned");
 const EXPECT_SWITCH_OWNED = process.argv.includes("--expect-switch-owned");
@@ -862,21 +862,13 @@ const assertStateBaseline = (label, state, target) => {
     );
   }
 
-  // Pre-existing known gap: static shell does not update SEO title/og per hash route.
-  // Keep as diagnostic only so lifecycle behavior can gate green without SEO work.
   recordCheck(
-    `${label} generic metadata baseline (diagnostic)`,
-    true,
-    {
-      title: state.title,
-      expectedTitle: `${target.page} | iTsawaysu`,
-      meta: state.meta,
-      matchesExpected:
-        state.title === `${target.page} | iTsawaysu` &&
-        state.meta.ogTitle === state.title &&
-        state.meta.twitterTitle === state.title &&
-        state.meta.ogType === "website",
-    },
+    `${label} generic metadata baseline`,
+    state.title === "iTsawaysu" &&
+      state.meta.ogTitle === state.title &&
+      state.meta.twitterTitle === state.title &&
+      state.meta.ogType === "website",
+    { title: state.title, meta: state.meta },
   );
 };
 

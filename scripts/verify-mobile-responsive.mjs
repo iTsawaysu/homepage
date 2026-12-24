@@ -15,7 +15,7 @@ import {
 } from "./verify/lib/harness.mjs";
 
 const BASE_URL = process.env.MOBILE_VERIFY_BASE_URL ?? "http://127.0.0.1:5174";
-const TASK_DIR = taskDir(".trellis/tasks/07-13-mobile-verification-reliability");
+const TASK_DIR = taskDir("verify-mobile-responsive");
 const RUN_ID = createRunId();
 const OUT_DIR = path.join(TASK_DIR, "research", `mobile-responsive-verification-${RUN_ID}`);
 

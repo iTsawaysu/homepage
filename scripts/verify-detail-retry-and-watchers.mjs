@@ -17,7 +17,7 @@ import {
 
 const BASE_URL = "http://127.0.0.1:5174";
 const TASK_DIR = taskDir(
-  ".trellis/tasks/07-09-content-workflow-best-practice-improvements",
+  "verify-detail-retry-and-watchers",
 );
 const RUN_ID = createRunId();
 const OUT_DIR = path.join(

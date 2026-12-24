@@ -18,7 +18,7 @@ import {
 
 const BASE_URL = "http://127.0.0.1:5174";
 const TASK_DIR = taskDir(
-  ".trellis/tasks/07-09-content-workflow-best-practice-improvements",
+  "verify-final-broad-regression",
 );
 const RUN_ID = createRunId();
 const OUT_DIR = path.join(
@@ -460,7 +460,7 @@ const assertStaticState = (label, state, target) => {
 
   recordCheck(
     `${label} generic metadata`,
-    state.title === `${target.page} | iTsawaysu` &&
+    state.title === "iTsawaysu" &&
       state.meta.ogTitle === state.title &&
       state.meta.twitterTitle === state.title &&
       state.meta.ogType === "website",

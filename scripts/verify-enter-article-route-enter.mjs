@@ -15,7 +15,7 @@ import {
 
 const BASE_URL = "http://127.0.0.1:5174";
 const TASK_DIR = taskDir(
-  ".trellis/tasks/07-09-content-workflow-best-practice-improvements",
+  "verify-enter-article-route-enter",
 );
 const RUN_ID = createRunId();
 const MODE = process.argv.includes("--baseline") ? "baseline" : "verification";

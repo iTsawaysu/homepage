@@ -1,9 +1,20 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import os from "node:os";
+import { mkdirSync, mkdtempSync } from "node:fs";
 
 export const createRunId = () => new Date().toISOString().replace(/[:.]/g, "-");
 
-export const taskDir = (fallback) => process.env.TRELLIS_TASK_DIR ?? fallback;
+export const taskDir = (label = "homepage-verify") => {
+  if (process.env.WORKFLOW_VERIFY_DIR) {
+    return path.resolve(process.env.WORKFLOW_VERIFY_DIR);
+  }
+
+  const root = path.join(os.homedir(), "Downloads", "tmp");
+  mkdirSync(root, { recursive: true });
+  const prefix = label.replace(/[^a-zA-Z0-9_-]/g, "-");
+  return mkdtempSync(path.join(root, `${prefix}-`));
+};
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
